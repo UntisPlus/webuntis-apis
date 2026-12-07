@@ -49,6 +49,36 @@ A healthy poll is one that actually **read** the timetable; a fetch error is
 tracked separately so `/healthz` and `/metrics` can report a stale upstream
 instead of a silently dead poller (see [09](09-configuration.md)).
 
+## Versioned timetable changes
+
+`GET /api/v1/timetable/changes` uses the proxy's `JSESSIONID` session cookie.
+It accepts `school`, `classId`, `since`, and `sinceEvents`. The request uses the
+account's school and class by default. Real sessions are scoped to their school.
+Omit `since` to read the current snapshot. A successful empty snapshot returns
+`200` with `"changes": []`. With a supplied cursor, `304` means the feed has no
+newer data after a successful refresh.
+
+Errors have a stable `code` and a human-readable `error` message.
+
+| HTTP | Codes |
+|---|---|
+| `400` | `invalid_query` |
+| `401` | `authentication_required` |
+| `403` | `school_not_allowed`, `feature_disabled`, `permission_denied` |
+| `500` | `internal_error` |
+| `502` | `upstream_auth_failed`, `upstream_access_denied`, `upstream_rejected`, `invalid_upstream_response` |
+| `503` | `upstream_unavailable`, `timetable_not_ready`, `timetable_stale` |
+
+`401` refers to the caller's proxy session. A `502` source authentication or
+permission error refers to the account that supplies the upstream timetable.
+A failed refresh preserves the last good snapshot. Keep the last successful
+cursor and retry when polling recovers. The feed reports stale data after ten
+minutes without a fresh poll.
+
+The proxy serves the [OpenAPI document](../../specs/untisplus-proxy/timetable-v1.json)
+at `GET /api/openapi/v1.json`. The bundled file matches
+[UntisPlus Proxy commit `a04763c`](https://github.com/UntisPlus/UntisPlus-Proxy/commit/a04763c88e6ab55a2733eab65296d6437c55093e).
+
 ## `GET /api/timetable/changes` — polling
 
 Session required; the viewer may only ask for **their own class** (omit

@@ -53,6 +53,8 @@ WebUntis APIs it forwards are documented in [`../`](../README.md).
 
 [OpenAPI for cancellation reports and mapped CSV](../../specs/untisplus-proxy/analytics-and-csv.yaml)
 
+[OpenAPI for versioned timetable changes](../../specs/untisplus-proxy/timetable-v1.json)
+
 ## Login: the proxy's own auth
 
 The proxy does not change how you authenticate to WebUntis — it accepts the

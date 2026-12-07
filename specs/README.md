@@ -15,6 +15,7 @@ complete reference.
 | [`untis-extern/schemas/error/`](untis-extern/schemas/error) | 🟢 Untis GmbH | Error schemas for the external timetable API |
 | [`untis-platform/*.yaml`](untis-platform/README.md) | 🟢 Untis GmbH | Full OpenAPI specs for all 15 Untis Platform APIs |
 | [UntisPlus Proxy analytics and CSV](untisplus-proxy/analytics-and-csv.yaml) | 🔴 UntisPlus Proxy | Session-authenticated cancellation reports and mapped CSV |
+| [UntisPlus Proxy timetable changes v1](untisplus-proxy/timetable-v1.json) | 🔴 UntisPlus Proxy | Versioned class change feed and machine-readable errors |
 
 > The public JSON-RPC method set is documented **in full** in
 > [`docs/04-jsonrpc-public.md`](../docs/04-jsonrpc-public.md), so you don't need

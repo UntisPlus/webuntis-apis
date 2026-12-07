@@ -57,6 +57,8 @@ server disable or an administrator deny. Browser writes must be same-origin.
 |---|---|---|
 | `GET /api/timetable/changes` | session | pollable diff; see [03](03-change-detection.md) |
 | `GET /api/timetable/stream` | session | SSE live stream; see [03](03-change-detection.md) |
+| `GET /api/v1/timetable/changes` | session | versioned class changes with stable error codes; see [03](03-change-detection.md#versioned-timetable-changes) |
+| `GET /api/openapi/v1.json` | public | [OpenAPI document for the versioned feed](../../specs/untisplus-proxy/timetable-v1.json) |
 
 Query parameters:
 
